@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../core/permission_helper.dart';
+import '../../l10n/app_localizations.dart';
 
 class ImagePickerOptions extends StatefulWidget {
   final Function(File file) onImagePicked;
@@ -56,27 +57,30 @@ class _ImagePickerOptionsState extends State<ImagePickerOptions> {
     }
   }
 
-  void selectAvatar(int index) {
+  void selectAvatar(int index) async {
     setState(() {
       selectedIndex = index;
     });
-    widget.onAssetSelected(avatars[index]);
+    await Future.delayed(
+      const Duration(milliseconds: 10),
+    );
+    widget.onAssetSelected(
+      avatars[index],
+    );
   }
 
   @override
   Widget build(BuildContext context) {
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        const Text(
-          "  Choose Profile Picture",
+        Text( AppLocalizations.of(context)!.chooseProPic,
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 22,
             fontWeight: FontWeight.bold,
           ),
         ),
-
         const SizedBox(height: 20),
 
         GridView.builder(
@@ -86,7 +90,7 @@ class _ImagePickerOptionsState extends State<ImagePickerOptions> {
           gridDelegate:
           const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 4,
-            crossAxisSpacing: 12,
+            crossAxisSpacing: 1,
             mainAxisSpacing: 12,
           ),
           itemBuilder: (context, index) {
@@ -111,7 +115,6 @@ class _ImagePickerOptionsState extends State<ImagePickerOptions> {
                     )
                   ],
                 ),
-
                 child: CircleAvatar(
                   backgroundImage: AssetImage(avatars[index]),
                 ),
@@ -127,10 +130,12 @@ class _ImagePickerOptionsState extends State<ImagePickerOptions> {
               child: OutlinedButton.icon(
                 onPressed: pickFromGallery,
                 icon: const Icon(Icons.photo_library_rounded),
-                label: const Text("Gallery"),
+                label: Text( AppLocalizations.of(context)!.gallery,
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),),
+                    //const Text("Gallery"),
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(
-                    vertical: 16,
+                    vertical: 20,
                   ),
                   side: BorderSide(
                     color: Colors.grey.shade300,
@@ -147,7 +152,9 @@ class _ImagePickerOptionsState extends State<ImagePickerOptions> {
               child: ElevatedButton.icon(
                 onPressed: pickFromCamera,
                 icon: const Icon(Icons.camera_alt),
-                label: const Text("Camera"),
+                label:  Text( AppLocalizations.of(context)!.camera,
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),),
+                  //const Text("Camera"),
                 style: ElevatedButton.styleFrom(
                   padding:
                   const EdgeInsets.symmetric(vertical: 14),

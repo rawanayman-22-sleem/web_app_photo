@@ -1,12 +1,14 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
+import 'package:web_app_photo/view/widgets/Current_nav_bar.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../model/user_model.dart';
-import '../../../view_model/profile_images_provider.dart';
+import '../../../view_model/auth_provider.dart';
 import '../../widgets/image_picker_options.dart';
+import '../../widgets/list_profile.dart';
 import '../favorites/favorite_view.dart';
+import 'controller/profile_controller.dart';
 
 class ProfileBody extends StatefulWidget {
   const ProfileBody({super.key});
@@ -16,54 +18,35 @@ class ProfileBody extends StatefulWidget {
 }
 
 class _ProfileBodyState extends State<ProfileBody> {
-  final user = FirebaseAuth.instance.currentUser;
-  File? imageFile;
-  String? selectedAsset;
-  String imageType = "";
 
-  void handleFileImage(File file) {
-    setState(() {
-      imageFile = file;
-      imageType = "file";
-    });
-
-    final provider = context.read<ProfileProvider>();
-    provider.uploadProfileImage(file).then((_) {
-    });
-  }
-
-  void handleAssetImage(String asset) {
-    setState(() {
-      selectedAsset = asset;
-      imageType = "asset";
-    });
-
-    FirebaseFirestore.instance
-        .collection('users')
-        .doc(user!.uid)
-        .update({
-      "imageUrl": asset,
-    });
+  final controller = ProfileController();
+  @override
+  void initState() {
+    super.initState();
+    controller.syncUser();
   }
 
   @override
   Widget build(BuildContext context) {
-    if (user == null) {
-      return const Center(child: Text("No user found"));
-    }
-    return StreamBuilder<DocumentSnapshot>(
-      stream: FirebaseFirestore.instance
-          .collection('users')
-          .doc(user!.uid)
-          .snapshots(),
 
-      builder: (context, snapshot) {
-        if (!snapshot.hasData || !snapshot.data!.exists) {
-          return const Center(child: CircularProgressIndicator());
+    final user = controller.user;
+    if (user == null) {
+      return Center(
+        child: Text( AppLocalizations.of(context)!.nouserfound),
+      );
+    }
+    final box = Hive.box<UserModel>('user');
+
+    return ValueListenableBuilder(
+      valueListenable: box.listenable(),
+      builder: (context, Box<UserModel> box, _) {
+        final userModel = box.get(user.uid);
+
+        if (userModel == null) {
+          return const Center(
+            child: CircularProgressIndicator(),
+          );
         }
-        final userModel = UserModel.fromJson(
-          snapshot.data!.data() as Map<String, dynamic>
-        );
 
         return Padding(
           padding: const EdgeInsets.all(16),
@@ -84,13 +67,9 @@ class _ProfileBodyState extends State<ProfileBody> {
                         CircleAvatar(
                           radius: 60,
                           backgroundColor: Colors.grey.shade200,
+                          backgroundImage:
+                          controller.getImage(userModel),
 
-                          backgroundImage: userModel.imageUrl.isNotEmpty &&
-                              userModel.imageUrl.startsWith("http")
-                              ? NetworkImage(userModel.imageUrl)
-                              : userModel.imageUrl.startsWith("assets/")
-                              ? AssetImage(userModel.imageUrl)
-                              : null,
                           child: userModel.imageUrl.isEmpty
                               ? const Icon(
                             Icons.person,
@@ -118,33 +97,33 @@ class _ProfileBodyState extends State<ProfileBody> {
                                   context: context,
                                   builder: (_) {
                                     return ImagePickerOptions(
-                                      onImagePicked: (file) {
+                                      onImagePicked: (file) async {
                                         Navigator.pop(context);
-                                        handleFileImage(file);
-                                      },
-                                      onAssetSelected: (asset) {
+
+                                        await controller
+                                            .handleFileImage(
+                                          context,
+                                          file, );},
+                                      onAssetSelected: (asset) async {
                                         Navigator.pop(context);
-                                        handleAssetImage(asset);
-                                      },
-                                    );
+                                        await controller
+                                            .handleAssetImage( asset);
+                                      }, );
                                   },
-                                );
-                              },
-                            ),
-                          ),
-                        ),
-                      ],
+                                ); },
+                            ), ),
+                        ), ],
                     ),
                     const SizedBox(height: 20),
 
                     Text(
                       userModel.name,
                       style: const TextStyle(
-                        fontSize: 22,
+                        color: Colors.lightGreen,
+                        fontSize: 33,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-
                     const SizedBox(height: 10),
                     const Divider(),
 
@@ -165,10 +144,24 @@ class _ProfileBodyState extends State<ProfileBody> {
                       icon: Icons.cake,
                     ),
                     ListTile(
-                      leading: const Icon(Icons.favorite, color: Colors.red),
-                      title: const Text("My Favorites",
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white) ,),
-                      trailing: const Icon(Icons.arrow_forward_ios, color: Colors.black, size: 20,weight: 30,),
+                      leading: const Icon(
+                        Icons.favorite,
+                        color: Colors.red,
+                      ),
+                      title:  Text( AppLocalizations.of(context)!.myFav,
+
+                        // const Text(  "My Favorites",
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
+                      trailing: const Icon(
+                        Icons.arrow_forward_ios,
+                        color: Colors.black,
+                        size: 20,
+                      ),
                       onTap: () {
                         Navigator.push(
                           context,
@@ -178,18 +171,33 @@ class _ProfileBodyState extends State<ProfileBody> {
                         );
                       },
                     ),
-
                     const SizedBox(height: 10),
 
-                    Consumer<ProfileProvider>(
-                      builder: (context, provider, child) {
+                    ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red,
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: () async {
+                        await Provider.of<AuthenticationProvider>(context, listen: false ).signOut(context);
 
-                        if (provider.isLoading) {
-                          return const CircularProgressIndicator();
-                        }
-                        return const SizedBox();
+                        Navigator.of(context)
+                            .pushAndRemoveUntil(
+                          MaterialPageRoute(
+                            builder: (context) =>
+                            const CurrentNavBar(),
+                          ),
+                              (route) => false,
+                        );
                       },
-                    )
+                      icon: const Icon(Icons.logout),
+                      label: Text( AppLocalizations.of(context)!.logOut,
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -197,37 +205,6 @@ class _ProfileBodyState extends State<ProfileBody> {
           ),
         );
       },
-    );
-  }
-}
-
-class ListTileProfile extends StatelessWidget {
-  const ListTileProfile({
-    super.key,
-    required this.title,
-    required this.icon,
-  });
-
-  final String title;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      leading: Icon(
-        icon,
-        color: Colors.lightBlueAccent,
-        size: 28,
-      ),
-
-      title: Text(
-        title,
-        style: const TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.bold,
-          fontSize: 18,
-        ),
-      ),
     );
   }
 }

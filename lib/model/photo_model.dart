@@ -1,33 +1,26 @@
-//
-// class PhotoModel {
-//   final String id;
-//   final String namePhoto;
-//   final String urlPhoto;
-//
-//   PhotoModel({
-//     required this.id,
-//     required this.namePhoto,
-//     required this.urlPhoto,
-//   });
-//
-//   factory PhotoModel.fromJson(Map<String, dynamic> json, {String? id}) {
-//     return PhotoModel(
-//       id: json['id'].toString(),
-//       namePhoto: json['namePhoto'],
-//       urlPhoto: json['urlPhoto'],
-//     );
-//   }
-// }
 
-class PhotoModel {
+import 'package:hive/hive.dart';
+part 'photo_model.g.dart';
 
+@HiveType(typeId: 0)
+class PhotoModel extends HiveObject {
+
+  @HiveField(0)
   final String id;
-  final String namePhoto;
+
+  @HiveField(1)
+  final String namePhotoAr;
+
+  @HiveField(2)
+  final String namePhotoEn;
+
+  @HiveField(3)
   final String urlPhoto;
 
   PhotoModel({
     required this.id,
-    required this.namePhoto,
+    required this.namePhotoAr,
+    required this.namePhotoEn,
     required this.urlPhoto,
   });
 
@@ -35,20 +28,26 @@ class PhotoModel {
       Map<String, dynamic> json, {
         required String id,
       }) {
-
     return PhotoModel(
       id: id,
-      namePhoto: json['namePhoto'] ?? "",
+      namePhotoAr: json['namePhotoAr'] ?? "",
+      namePhotoEn: json['namePhotoEn'] ?? "",
       urlPhoto: json['urlPhoto'] ?? "",
     );
   }
 
   Map<String, dynamic> toJson() {
-
     return {
       "id": id,
-      "namePhoto": namePhoto,
+      "namePhotoAr": namePhotoAr,
+      "namePhotoEn": namePhotoEn,
       "urlPhoto": urlPhoto,
     };
+  }
+
+  String getName(String lang) {
+    return lang == 'ar'
+        ? namePhotoAr
+        : namePhotoEn;
   }
 }

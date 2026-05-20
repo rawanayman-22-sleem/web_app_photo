@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../l10n/app_localizations.dart';
 
 class CustomButtonSearch extends StatelessWidget {
-
   final ValueNotifier<String> searchNotifier;
 
   CustomButtonSearch({
@@ -10,7 +10,6 @@ class CustomButtonSearch extends StatelessWidget {
   });
 
   final TextEditingController _searchController = TextEditingController();
-
   @override
   Widget build(BuildContext context) {
 
@@ -25,9 +24,9 @@ class CustomButtonSearch extends StatelessWidget {
             onChanged: (value) {
               searchNotifier.value = value;
             },
-
             decoration: InputDecoration(
-              hintText: 'Search...',
+              hintText: AppLocalizations.of(context)!.search,
+             fillColor: Colors.white,
               prefixIcon:
               const Icon(Icons.search),
               suffixIcon: value.isNotEmpty

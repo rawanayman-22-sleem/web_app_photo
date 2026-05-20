@@ -14,18 +14,13 @@ class ProfileProvider extends ChangeNotifier {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
-  Future<void> uploadProfileImage(File imageFile) async {
-
+  Future<String?> uploadProfileImage( File imageFile) async {
     try {
       isLoading = true;
       notifyListeners();
-
       final user = _auth.currentUser;
-
       if (user == null) {
-        isLoading = false;
-        notifyListeners();
-        return;
+        return null;
       }
 
       final ref = _storage
@@ -39,7 +34,7 @@ class ProfileProvider extends ChangeNotifier {
       final url = await snapshot.ref.getDownloadURL();
       imageUrl = url;
 
-      await _firestore  // update image not delete data
+      await _firestore  // update image
           .collection("users")
           .doc(user.uid)
           .set({

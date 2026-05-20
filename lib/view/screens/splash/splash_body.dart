@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../core/constant.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../widgets/Current_nav_bar.dart';
 
 class SplashBody extends StatefulWidget {
@@ -57,8 +58,8 @@ class _SplashBodyState extends State<SplashBody> with SingleTickerProviderStateM
             FadeTransition(
               opacity: fadingAnimation!,
               child:  Center(
-                child: Text(
-                  "Your Favorite Photos",
+                child: Text(  AppLocalizations.of(context)!.splash,
+               // Text( "Your Favorite Photos",
                   style: TextStyle(color: Colors.white, letterSpacing: 20,
                         fontSize: 35,fontWeight: FontWeight.bold
                     ),),

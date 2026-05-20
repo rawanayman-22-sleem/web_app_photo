@@ -8,7 +8,6 @@ class FavoriteBody extends StatelessWidget {
       required this.photo,
       required this.favorites,
    });
-
    final PhotoModel photo;
    final List<PhotoModel> favorites;
 

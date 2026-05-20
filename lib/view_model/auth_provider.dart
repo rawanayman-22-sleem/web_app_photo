@@ -2,19 +2,18 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:provider/provider.dart';
+import 'package:web_app_photo/view_model/photo_view_model.dart';
 
 
 class AuthenticationProvider extends ChangeNotifier {
 
   final FirebaseAuth auth = FirebaseAuth.instance;
-
+  final GoogleSignIn _googleSignIn = GoogleSignIn();
   bool isLoading = false;
   String? errorMessage;
-
   User? get currentUser => auth.currentUser;  //Check data user
 
-  // Sign Up
-  // =========================
   Future<bool> signUp({
     required String name,
     required String email,
@@ -34,7 +33,6 @@ class AuthenticationProvider extends ChangeNotifier {
       );
 
       final uid = userCredential.user!.uid;
-
       await FirebaseFirestore.instance.collection('users').doc(uid).set({
         "name": name,
         "email": email,
@@ -59,8 +57,6 @@ class AuthenticationProvider extends ChangeNotifier {
     }
   }
 
-  // Sign In
-  // =========================
   Future<bool> signIn({
     required String email,
     required String password,
@@ -75,50 +71,36 @@ class AuthenticationProvider extends ChangeNotifier {
         email: email,
         password: password,
       );
+      return true; }
 
-      return true;
-
-    } on FirebaseAuthException catch (e) {
+    on FirebaseAuthException catch (e) {
       errorMessage = e.message;
-      return false;
-
-    } catch (e) {
+      return false; }
+    catch (e) {
       errorMessage = e.toString();
-      return false;
-
-    } finally {
+      return false; }
+    finally {
       isLoading = false;
       notifyListeners();
     }
   }
-
-  //Sign with Google
-  //==========================
   Future<String?> signInWithGoogleSmart() async {
-
     try {
       isLoading = true;
       errorMessage = null;
       notifyListeners();
 
-      final GoogleSignInAccount? googleUser =
-      await GoogleSignIn().signIn();
-
+      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
       if (googleUser == null) return null;
-
-      final GoogleSignInAuthentication googleAuth =
-      await googleUser.authentication;
+      final GoogleSignInAuthentication googleAuth = await googleUser.authentication;
 
       final credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
       );
 
-      final userCredential =
-      await auth.signInWithCredential(credential);
-
+      final userCredential = await auth.signInWithCredential(credential);
       final user = userCredential.user;
-
       if (user == null) return null;
 
       final userDoc = FirebaseFirestore.instance
@@ -140,7 +122,6 @@ class AuthenticationProvider extends ChangeNotifier {
           "provider": "google",
           "profileCompleted": false,
         });
-
         return "new";
       }
 
@@ -151,6 +132,26 @@ class AuthenticationProvider extends ChangeNotifier {
 
     } finally {
 
+      isLoading = false;
+      notifyListeners();
+    }
+  }
+  Future<bool> signOut(BuildContext context) async {
+    try {
+
+      isLoading = true;
+      errorMessage = null;
+      notifyListeners();
+      await context.read<PhotoViewModel>().clearFavorites();
+      await _googleSignIn.signOut();
+      await auth.signOut();
+      return true; }
+
+    catch (e) {
+      errorMessage = e.toString();
+      return false; }
+
+    finally {
       isLoading = false;
       notifyListeners();
     }

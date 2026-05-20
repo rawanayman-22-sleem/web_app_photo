@@ -14,7 +14,6 @@ class CurrentNavBar extends StatefulWidget {
 
 class _CurrentNavBarState extends State<CurrentNavBar> {
   late List<Widget> pages;
-
   late HomeView Home;
   late FavoriteView favorite;
   late ProfileView profile;
@@ -47,57 +46,9 @@ class _CurrentNavBarState extends State<CurrentNavBar> {
         items: [
           Icon(Icons.home_outlined,color: Colors.white,size: 38,),
           Icon(Icons.favorite_border,color: Colors.white,size: 38,),
-          Icon(Icons.person,color: Colors.white,size: 38,),
+          Icon(Icons.person_outline,color: Colors.white,size: 38,),
         ],),
       body: pages[currentTabIndex],
     );
   }
 }
-
-
-// class NavBar extends StatefulWidget {
-//   const NavBar({super.key});
-//
-//   @override
-//   State<NavBar> createState() => _NavBarState();
-// }
-//
-// class _NavBarState extends State<NavBar> {
-//   int _selectedIndex = 0;
-//
-//   void _onItemTapped(int index) {
-//     setState(() {
-//       _selectedIndex = index;
-//     });
-//   }
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     final List<Widget> _screens = [
-//       HomeView(),
-//       FavoriteView(),
-//     ];
-//
-//     return Scaffold(
-//       body: _screens[_selectedIndex],
-//       bottomNavigationBar: NavigationBar(
-//         selectedIndex: _selectedIndex,
-//         onDestinationSelected: _onItemTapped,
-//         backgroundColor: Colors.white,
-//         indicatorColor: Colors.blueAccent,
-//         destinations:  [
-//           NavigationDestination(
-//             icon: Icon(Icons.home, color: Colors.lightBlue),
-//             selectedIcon: Icon(Icons.home_outlined, color: Colors.white),
-//             label: 'Home',
-//           ),
-//           NavigationDestination(
-//             icon: Icon(Icons.favorite, color: Colors.red),
-//             selectedIcon: Icon(Icons.favorite_border, color: Colors.white),
-//             label: 'Favorits',
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }

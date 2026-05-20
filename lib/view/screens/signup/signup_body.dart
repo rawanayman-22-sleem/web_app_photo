@@ -5,6 +5,7 @@ import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:provider/provider.dart';
 import '../../../core/font_text.dart';
 import '../../../core/showtoast.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../view_model/auth_provider.dart';
 import '../../widgets/Current_nav_bar.dart';
 import '../../widgets/custom_button.dart';
@@ -27,11 +28,10 @@ class _SignUpBodyState extends State<SignUpBody> {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController ageController = TextEditingController();
-
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
+  String countryDialCode = "+20";
+  String countryIsoCode = "EG";
   bool isPasswordHidden = true;
-
   File? selectedImageFile;
 
   @override
@@ -42,7 +42,6 @@ class _SignUpBodyState extends State<SignUpBody> {
 
     final size = MediaQuery.of(context).size;
     final isTablet = size.shortestSide >= 600;
-
     final horizontalPadding = isTablet ? size.width * 0.08 : 16.0;
     final verticalPadding = isTablet ? size.height * 0.08 : 20.0;
     final buttonHeight = isTablet ? size.height * 0.08 : 55.0;
@@ -62,24 +61,28 @@ class _SignUpBodyState extends State<SignUpBody> {
                 key: formKey,
                 child: Column(
                   children: [
+                    Text( AppLocalizations.of(context)!.singUpwelcom,
+                      style: AppWidget.boldTextFeildStyleF(context),
+                    ),
+                    Text( AppLocalizations.of(context)!.singUpwelcom1,
+                      style: AppWidget.BigBlacktext(context),
+                    ),
                     const SizedBox(height: 60),
 
                     Customformtextfield(
                       prefixIcon: Icon(Icons.person, color: Colors.blue),
-                      labelText: 'Name',
+                     labelText: AppLocalizations.of(context)!.singUpwelcom3,
                       controller: nameController,
                       keyboardType: TextInputType.name,
                     ),
-
                     SizedBox(height: verticalPadding * 0.5),
 
                     Customformtextfield(
                       prefixIcon: Icon(Icons.cake, color: Colors.blue),
-                      labelText: 'Age',
+                      labelText: AppLocalizations.of(context)!.singUpwelcom4,
                       controller: ageController,
                       keyboardType: TextInputType.number,
                     ),
-
                     SizedBox(height: verticalPadding * 0.5),
 
                     Directionality(
@@ -91,6 +94,10 @@ class _SignUpBodyState extends State<SignUpBody> {
                             CountryCodePicker(
                               initialSelection: 'EG',
                               favorite: ['EG', 'SA', 'AE', 'US'],
+                              onChanged: (country) {
+                                countryDialCode = country.dialCode ?? "+20";
+                                countryIsoCode = country.code ?? "EG";
+                              },
                               showFlag: true,
                               showCountryOnly: false,
                               showOnlyCountryWhenClosed: false,
@@ -117,13 +124,12 @@ class _SignUpBodyState extends State<SignUpBody> {
                         return null;
                       },
                     ),
-
                     SizedBox(height: verticalPadding * 0.5),
 
                     Customformtextfield(
                       prefixIcon: Icon(Icons.lock, color: Colors.blue),
                       controller: passwordController,
-                      labelText: "Password",
+                      labelText: AppLocalizations.of(context)!.singUpwelcom6,
                       isSecured: isPasswordHidden,
                       suffIcon: IconButton(
                         onPressed: () {
@@ -144,38 +150,38 @@ class _SignUpBodyState extends State<SignUpBody> {
                     SizedBox(
                       width: double.infinity,
                       height: buttonHeight,
-                      child: Custombutton(
-                        text: "Create New Account",
+                      child: CustomButton(
+                        text:  AppLocalizations.of(context)!.singUpwelcom2,
                         color: Colors.blue,
                         onTap: () async {
                           if (!formKey.currentState!.validate()) return;
+                          final fullPhone = "$countryDialCode ${phoneController.text}";
 
                           final result = await context.read<AuthenticationProvider>().signUp(
                             name: nameController.text.trim(),
                             email: emailController.text.trim(),
                             password: passwordController.text.trim(),
-                            phone: phoneController.text.trim(),
+                            phone: fullPhone,
                             age: int.tryParse(ageController.text.trim()) ?? 0,
                           );
 
                           if (result == true) {
                             ShowToastMessage(
                               context,
-                              message:  "Welcome ${nameController.text}",
-                              backgroundColor: Colors.green,
-                            );
+                              message: AppLocalizations.of(context)!
+                                  .welcomeUser(nameController.text),
+                              backgroundColor: Colors.green, );
                             navigateAndFinish(
                               context,
                               const CurrentNavBar(),
-                            );
-                          } else {
+                            ); }
+                          else {
                             ShowToastMessage(
                               context,
-                              message:  "Error",
-                              backgroundColor: Colors.green,
+                              message: AppLocalizations.of(context)!.error,
+                              backgroundColor: Colors.red,
                             );
-                          }
-                        },
+                          }  },
                       ),
                     ),
 
@@ -184,8 +190,7 @@ class _SignUpBodyState extends State<SignUpBody> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          "Do you have an account ?",
+                        Text( AppLocalizations.of(context)!.singUpwelcom7,
                           style: AppWidget.textBlack(context),
                         ),
                         SizedBox(width: 4,),
@@ -193,8 +198,7 @@ class _SignUpBodyState extends State<SignUpBody> {
                           onTap: () {
                             navigateAndFinish(context, const SignInView());
                           },
-                          child: Text(
-                            "SingIn",
+                          child: Text( AppLocalizations.of(context)!.singInwelcom1,
                             style: AppWidget.smallTextFeildStyleF(context),
                           ),
                         ),
@@ -205,7 +209,7 @@ class _SignUpBodyState extends State<SignUpBody> {
 
                     ElevatedButton.icon(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.lightGreen,
+                       backgroundColor: Colors.lightGreen,
                         elevation: 2,
                       ),
                       onPressed: () async {
@@ -216,18 +220,17 @@ class _SignUpBodyState extends State<SignUpBody> {
                         if (result == "login") {
                           ShowToastMessage(
                             context,
-                            message: "Welcome back 👋",
+                            message: AppLocalizations.of(context)!.welcomeUser(nameController.text),
                             backgroundColor: Colors.green,
                           );
                           navigateAndFinish(
                             context,
                             const CurrentNavBar(),
                           );
-
                         } else if (result == "new") {
                           ShowToastMessage(
                             context,
-                            message: "Complete your profile",
+                            message: AppLocalizations.of(context)!.error,
                             backgroundColor: Colors.blue,
                           );
 
@@ -236,11 +239,11 @@ class _SignUpBodyState extends State<SignUpBody> {
                             MaterialPageRoute(
                               builder: (_) => const CompleteProfileView(),
                             ),
-                          );
-                        } else {
+                          ); }
+                        else {
                           ShowToastMessage(
                             context,
-                            message: "Google Sign-In Failed",
+                          message:  AppLocalizations.of(context)!.googleFailed,
                             backgroundColor: Colors.red,
                           );
                         }
@@ -249,16 +252,10 @@ class _SignUpBodyState extends State<SignUpBody> {
                         "assets/image/googleicon.png",
                         height: 24,
                       ),
-                      label: const Text(
-                        "Continue with Google",
+                      label:  Text( AppLocalizations.of(context)!.singUpwelcom9,
+
                         style: TextStyle(color: Colors.black),
                       ),
-                    ),
-
-                    Image.asset(
-                      'assets/image/splash_image.png',
-                      width: 350,
-                      height: 350,
                     ),
                   ],
                 ),

@@ -5,6 +5,7 @@ import 'package:web_app_photo/view/screens/signup/signup_view.dart';
 import '../../../core/constant.dart';
 import '../../../core/font_text.dart';
 import '../../../core/showtoast.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../view_model/auth_provider.dart';
 import '../../widgets/Current_nav_bar.dart';
 import '../../widgets/custom_button.dart';
@@ -20,7 +21,6 @@ class SignInBody extends StatefulWidget {
 class _SignInBodyState extends State<SignInBody> {
 
   final GlobalKey<FormState> forKey = GlobalKey();
-
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
@@ -29,7 +29,7 @@ class _SignInBodyState extends State<SignInBody> {
   @override
   Widget build(BuildContext context) {
 
-    final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
+   final isTablet = MediaQuery.of(context).size.shortestSide >= 600;
     final width = MediaQuery.of(context).size.width;
 
     return Consumer<AuthenticationProvider>(
@@ -51,25 +51,22 @@ class _SignInBodyState extends State<SignInBody> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      "Welcome Back",
+                    Text( AppLocalizations.of(context)!.singInwelcom,
                       style: AppWidget.BigBlacktext(context),
                     ),
-
                     SizedBox(height: isTablet ? 40 : 20),
 
                     EmailTextFieldWithSuggestions(
                       controller: _emailController,
                       iconColor: Colors.blue,
                     ),
-
                     SizedBox(height: isTablet ? 25 : 15),
 
                     Customformtextfield(
                       prefixIcon: Icon(Icons.lock, color: Colors.blue),
                       controller: _passwordController,
                       keyboardType: TextInputType.visiblePassword,
-                      labelText: "Password",
+                      labelText: AppLocalizations.of(context)!.singUpwelcom6,
                       isSecured: isPasswordHidden,
                       suffIcon: IconButton(
                         onPressed: () {
@@ -85,15 +82,14 @@ class _SignInBodyState extends State<SignInBody> {
                         ),
                       ),
                     ),
-
                     SizedBox(height: isTablet ? 30 : 18),
 
                     SizedBox(
                       width: isTablet ? width * 0.9 : double.infinity,
                       height: isTablet ? 65.0 : 55.0,
 
-                      child: Custombutton(
-                        text: 'Sign Up',
+                      child: CustomButton(
+                        text:  AppLocalizations.of(context)!.singInwelcom1,
                         color: Colors.blue,
                         onTap: () async {
                           if (forKey.currentState!.validate()) {
@@ -105,7 +101,7 @@ class _SignInBodyState extends State<SignInBody> {
                             if (success) {
                               ShowToastMessage(
                                 context,
-                                message: "Account created successfully",
+                               message:  AppLocalizations.of(context)!.welcomeBack,
                                 backgroundColor: agreeColor,
                               );
                               await Future.delayed(const Duration(seconds: 1));
@@ -113,7 +109,7 @@ class _SignInBodyState extends State<SignInBody> {
                             else {
                               ShowToastMessage(
                                 context,
-                                message:  "Error occurred",
+                               message:  AppLocalizations.of(context)!.error,
                                 backgroundColor: errorColor,
                               );
                             }
@@ -126,8 +122,7 @@ class _SignInBodyState extends State<SignInBody> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
-                          "Don't have an account ?",
+                        Text( AppLocalizations.of(context)!.singInwelcom2,
                           style: AppWidget.textBlack(context),
                         ),
 
@@ -135,16 +130,13 @@ class _SignInBodyState extends State<SignInBody> {
 
                         GestureDetector(
                           onTap: () {
-                            navigateAndFinish(context, const SignUpView());
-                          },
-                          child: Text(
-                            "SignUp",
+                            navigateAndFinish(context, const SignUpView()); },
+                          child: Text( AppLocalizations.of(context)!.singUpwelcom8,
                             style: AppWidget.smallTextFeildStyleF(context),
                           ),
                         ),
                       ],
                     ),
-
                     const SizedBox(height: 20),
 
                     ElevatedButton.icon(
@@ -153,7 +145,6 @@ class _SignInBodyState extends State<SignInBody> {
                         elevation: 2,
                       ),
                       onPressed: () async {
-
                         final result = await context
                             .read<AuthenticationProvider>()
                             .signInWithGoogleSmart();
@@ -161,7 +152,7 @@ class _SignInBodyState extends State<SignInBody> {
                         if (result == "login") {
                           ShowToastMessage(
                             context,
-                            message: "Welcome back 👋",
+                            message:  AppLocalizations.of(context)!.welcomeBack,
                             backgroundColor: Colors.green,
                           );
                           navigateAndFinish(
@@ -171,10 +162,9 @@ class _SignInBodyState extends State<SignInBody> {
                         } else if (result == "new") {
                           ShowToastMessage(
                             context,
-                            message: "Complete your profile",
+                            message: AppLocalizations.of(context)!.completeyourProfile,
                             backgroundColor: Colors.blue,
                           );
-
                           Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -184,17 +174,15 @@ class _SignInBodyState extends State<SignInBody> {
                         } else {
                           ShowToastMessage(
                             context,
-                            message: "Google Sign-In Failed",
+                            message:  AppLocalizations.of(context)!.googleFailed,
                             backgroundColor: Colors.red,
-                          );
-                        }
+                          );}
                       },
                        icon: Image.asset(
                         "assets/image/googleicon.png",
                         height: 24,
                       ),
-                      label: const Text(
-                        "Continue with Google",
+                      label:  Text( AppLocalizations.of(context)!.singUpwelcom9,
                         style: TextStyle(color: Colors.black),
                       ),
                     ),

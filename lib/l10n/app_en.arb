@@ -1,0 +1,57 @@
+{
+   "splash": "Save and Explore Amazing Photos",
+
+   "homeScreen": "Photos",
+   "favScreen": "Favorite Photos",
+   "search": "Search photos...",
+   "noFoundFav": "No favorite photos found",
+
+   "singInwelcom": "Welcome Back",
+   "singInwelcom1": "Sign Up",
+   "singInwelcom2": "Don't have an account?",
+
+   "singUpwelcom": "Hi,",
+   "singUpwelcom1": "Welcome to our photo app",
+   "singUpwelcom2": "Join Now",
+   "singUpwelcom3": "Name",
+   "singUpwelcom4": "Age",
+   "singUpwelcom5": "Email",
+   "singUpwelcom6": "Password",
+
+   "singUpwelcom7": "Already have an account?",
+   "singUpwelcom8": "Start now",
+   "singUpwelcom9": "Continue with Google",
+
+   "enterAge": "Please enter your age",
+   "enternumAge": "Age must be a number",
+   "enterName": "Please enter your name",
+
+   "welcomeUser": "Welcome {name}",
+   "@welcomeUser": {
+     "placeholders": {
+       "name": {}
+       }
+     },
+
+  "error":"Error",
+  "errornumPhone": "Please enter your phone number",
+  "continueButton": "Continue",
+
+  "internetconnect" : "️⚠️ No internet connection",
+  "internetmessage": "Make sure you're connected to Wi-Fi or mobile data",
+  "internettryagain": "Try again",
+
+
+  "completeyourProfile": "Complete your profile",
+  "nouserfound": "No user found",
+  "welcomeBack": "Welcome back 👋",
+  "googleFailed": "Google Sign-In Failed",
+
+  "chooseProPic": "Choose Profile Picture",
+  "camera": "Camera",
+  "gallery": "Gallery",
+  "myFav": "My Favorites",
+
+  "logOut": "LogOut"
+
+  }

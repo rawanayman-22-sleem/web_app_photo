@@ -1,0 +1,57 @@
+{
+   "splash": "اكتشف صورك المفضلة",
+
+   "homeScreen": "الصور",
+   "favScreen": "الصور المفضلة",
+   "search": "ابحث عن صور...",
+   "noFoundFav": "لا توجد صور مفضلة",
+
+   "singInwelcom": "مرحبًا بعودتك",
+   "singInwelcom1": "تسجيل الدخول",
+   "singInwelcom2": "ليس لديك حساب؟",
+
+   "singUpwelcom": "مرحبًا،",
+   "singUpwelcom1": "اكتشف عالم الصور",
+   "singUpwelcom2": "انضم الآن",
+   "singUpwelcom3": "الاسم",
+   "singUpwelcom4": "العمر",
+   "singUpwelcom5": "البريد الإلكتروني",
+   "singUpwelcom6": "كلمة المرور",
+
+   "singUpwelcom7": "لديك حساب بالفعل؟",
+   "singUpwelcom8": " ابدأ الآن",
+   "singUpwelcom9": "المتابعة باستخدام Google",
+
+   "enterAge": "الرجاء إدخال عمرك",
+   "enternumAge": "يجب أن يكون العمر رقماً",
+   "enterName": "ادخل اسمك من فضلك",
+
+   "welcomeUser": "مرحبا {name}",
+   "@welcomeUser": {
+     "placeholders": {
+       "name": {}
+       }
+     },
+
+  "error":"يوجد خطأ",
+  "errornumPhone": "ادخل رقم الهاتف",
+  "continueButton": "استمر",
+
+  "internetconnect": "⚠️ لا يوجد اتصال",
+  "internetmessage": "تأكد من اتصالك بشبكة Wi-Fi أو بيانات الهاتف ",
+  "internettryagain": "حاول مره اخري",
+
+
+  "completeyourProfile": "أكمل بياناتك الشخصيه",
+  "nouserfound": "لا يوجد بيانات مستخدم",
+  "welcomeBack": "مرحباً برجوعك👋",
+  "googleFailed": "التسجيل فشل",
+
+  "chooseProPic": "أختر صوره لك",
+  "camera": "كاميرا",
+  "gallery": "المعرض",
+  "myFav": "صور المفضله",
+
+  "logOut": "تسجيل خروج"
+
+}

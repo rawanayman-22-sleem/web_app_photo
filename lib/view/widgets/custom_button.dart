@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class Custombutton extends StatelessWidget {
-  Custombutton({
+class CustomButton extends StatelessWidget {
+  CustomButton({
     this.onTap,
     required this.text,
     required this.color});

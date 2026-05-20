@@ -1,26 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:web_app_photo/view/screens/home/home_body.dart';
 import '../../../core/internet_dialog.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../view_model/internet_provider.dart';
+import '../../../view_model/language_provider.dart';
 import '../../../view_model/photo_view_model.dart';
 import '../../widgets/custom_search.dart';
 import '../../../model/photo_model.dart';
 
-
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
-
   @override
   State<HomeView> createState() => _HomeViewState();
 }
 
 class _HomeViewState extends State<HomeView> {
   final ValueNotifier<String> searchNotifier = ValueNotifier('');
-
   @override
   Widget build(BuildContext context) {
-
     final internet = context.watch<InternetProvider>();
 
     if (!internet.isConnected) {
@@ -29,32 +28,39 @@ class _HomeViewState extends State<HomeView> {
       );
     }
 
-    final photos = context.watch<List<PhotoModel>>();
+    final provider = context.read<PhotoViewModel>();
+    final box = Hive.box<PhotoModel>('favorites');
 
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      backgroundColor: Colors.white,
 
       appBar: AppBar(
         backgroundColor: Colors.blueAccent,
-        elevation: 0,
-        title: const Text(
-          'Home Photos',
-          style: TextStyle(fontSize: 20),
-        ),
-        // actions: [
-        //   IconButton(
-        //     icon: Icon(
-        //       context.watch<ThemeProvider>().isDark
-        //           ? Icons.dark_mode
-        //           : Icons.light_mode,
-        //     ),
-        //     onPressed: () {
-        //       context.read<ThemeProvider>().toggleTheme();
-        //     },
-        //   ),
-        // ],
+       // title: const Text('Home Photos'),
+        title: Text( AppLocalizations.of(context)!.homeScreen, ),
+        actions: [
+          PopupMenuButton<String>(
+            icon: const Icon(Icons.language , color: Colors.white, size: 22,),
+            onSelected: (value) {
+              if (value == 'ar') {
+                context.read<LanguageProvider>().setLocale(const Locale('ar'));
+              } else {
+                context.read<LanguageProvider>().setLocale(const Locale('en'));
+              }
+            },
+            itemBuilder: (context) => const [
+              PopupMenuItem(
+                value: 'en',
+                child: Text('English'),
+              ),
+              PopupMenuItem(
+                value: 'ar',
+                child: Text('العربية'),
+              ),
+            ],
+          ),
+        ],
       ),
-
       body: Column(
         children: [
           CustomButtonSearch(
@@ -66,28 +72,38 @@ class _HomeViewState extends State<HomeView> {
               valueListenable: searchNotifier,
               builder: (context, search, child) {
 
-                final filteredPhotos = photos.where(
-                      (photo) => photo.namePhoto
-                      .toLowerCase()
-                      .contains(search.toLowerCase()),
-                ).toList();
-
-                final provider = context.read<PhotoViewModel>();
-
                 return StreamBuilder<List<PhotoModel>>(
-                  stream: provider.getFavorites(),
-
+                  stream: provider.fetchPhotos(),
                   builder: (context, snapshot) {
-                    final favorites = snapshot.data ?? [];
+                    if (!snapshot.hasData) {
+                      return const Center(
+                        child: CircularProgressIndicator(),
+                      );
+                    }
+                    final photos = snapshot.data ?? [];
+                    final filteredPhotos = photos.where((photo) {
+                      return photo.namePhotoAr
+                          .toLowerCase()
+                          .contains(search.toLowerCase()) || photo.namePhotoEn
+                              .toLowerCase()
+                              .contains(search.toLowerCase());
+                    }).toList();
 
-                    return ListView.builder(
-                      itemCount: filteredPhotos.length,
-                      itemBuilder: (context, index) {
-                        final photo = filteredPhotos[index];
+                    return ValueListenableBuilder(
+                      valueListenable: box.listenable(),
+                      builder: (context, Box<PhotoModel> favBox, _) {
+                        final favorites = favBox.values.toList();
 
-                        return HomeBody(
-                          photo: photo,
-                          favorites: favorites,
+                        return ListView.builder(
+                          itemCount: filteredPhotos.length,
+                          itemBuilder: (context, index) {
+                            final photo = filteredPhotos[index];
+
+                            return HomeBody(
+                              photo: photo,
+                              favorites: favorites,
+                            );
+                          },
                         );
                       },
                     );

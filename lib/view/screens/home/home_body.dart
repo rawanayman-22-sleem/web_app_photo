@@ -8,10 +8,8 @@ class HomeBody extends StatelessWidget {
     required this.photo,
     required this.favorites
   });
-
   final PhotoModel photo;
   final List<PhotoModel> favorites;
-
 
   @override
   Widget build(BuildContext context) {

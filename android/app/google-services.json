@@ -1,0 +1,206 @@
+{
+  "project_info": {
+    "project_number": "194441406425",
+    "project_id": "my-fruit-123456",
+    "storage_bucket": "my-fruit-123456.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:194441406425:android:f483f7ffb661f04f5cdbc8",
+        "android_client_info": {
+          "package_name": "com.example.flower_app_store"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "194441406425-khtbv66htbtn3jb1kpgsd90qja2rd9b3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCKZuFvgYYhNJEF5kvnCUCYFdPTHSSEb9M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "194441406425-huof56vdfdfbgtfciob54agni36svpq3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "194441406425-1er194s0h87ooir4m2t4b50up06lnh4l.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.yoyo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:194441406425:android:8aa7a52a898b7ab25cdbc8",
+        "android_client_info": {
+          "package_name": "com.example.flower_store"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "194441406425-khtbv66htbtn3jb1kpgsd90qja2rd9b3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCKZuFvgYYhNJEF5kvnCUCYFdPTHSSEb9M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "194441406425-huof56vdfdfbgtfciob54agni36svpq3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "194441406425-1er194s0h87ooir4m2t4b50up06lnh4l.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.yoyo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:194441406425:android:3ee80d664e9ca4b35cdbc8",
+        "android_client_info": {
+          "package_name": "com.example.flower_up_product"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "194441406425-khtbv66htbtn3jb1kpgsd90qja2rd9b3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCKZuFvgYYhNJEF5kvnCUCYFdPTHSSEb9M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "194441406425-huof56vdfdfbgtfciob54agni36svpq3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "194441406425-1er194s0h87ooir4m2t4b50up06lnh4l.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.yoyo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:194441406425:android:00a25b68bfb981e55cdbc8",
+        "android_client_info": {
+          "package_name": "com.example.fruit_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "194441406425-8396na877m81nrmag2ucprbn87245v2h.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.fruit_app",
+            "certificate_hash": "64316ab28e941197ae3224e17926d97e999e7cb5"
+          }
+        },
+        {
+          "client_id": "194441406425-khtbv66htbtn3jb1kpgsd90qja2rd9b3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCKZuFvgYYhNJEF5kvnCUCYFdPTHSSEb9M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "194441406425-huof56vdfdfbgtfciob54agni36svpq3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "194441406425-1er194s0h87ooir4m2t4b50up06lnh4l.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.yoyo"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:194441406425:android:1016ab72e96c2adb5cdbc8",
+        "android_client_info": {
+          "package_name": "com.example.web_app_photo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "194441406425-1nk7v5e26ij1vua13c0a11uombk58sc0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.web_app_photo",
+            "certificate_hash": "64316ab28e941197ae3224e17926d97e999e7cb5"
+          }
+        },
+        {
+          "client_id": "194441406425-khtbv66htbtn3jb1kpgsd90qja2rd9b3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCKZuFvgYYhNJEF5kvnCUCYFdPTHSSEb9M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "194441406425-huof56vdfdfbgtfciob54agni36svpq3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "194441406425-1er194s0h87ooir4m2t4b50up06lnh4l.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.yoyo"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

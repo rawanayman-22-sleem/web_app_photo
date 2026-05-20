@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../core/font_text.dart';
+import '../../l10n/app_localizations.dart';
 
 class EmailTextFieldWithSuggestions extends StatefulWidget {
   final TextEditingController controller;
@@ -40,7 +41,6 @@ class _EmailTextFieldWithSuggestionsState extends State<EmailTextFieldWithSugges
 
   void _showOverlay() {
     if (_overlayEntry != null) return;
-
     final RenderBox renderBox = context.findRenderObject() as RenderBox;
     final size = renderBox.size;
 
@@ -106,7 +106,7 @@ class _EmailTextFieldWithSuggestionsState extends State<EmailTextFieldWithSugges
         },
        // validator: widget.validator,
         decoration: InputDecoration(
-          labelText: 'Email',
+          labelText: AppLocalizations.of(context)!.singUpwelcom5,
          // hintText: ' ',
           hintStyle: TextStyle(color: Colors.grey),
           prefixIcon: Icon(Icons.email, color: widget.iconColor),
