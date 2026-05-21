@@ -5,7 +5,7 @@ part 'photo_model.g.dart';
 @HiveType(typeId: 0)
 class PhotoModel extends HiveObject {
 
-  @HiveField(0)
+  @HiveField(0) // unique num
   final String id;
 
   @HiveField(1)

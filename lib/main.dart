@@ -15,6 +15,7 @@ import 'view/screens/splash/splash_view.dart';
 import 'view_model/counter_view_model.dart';
 import 'view_model/language_provider.dart';
 import 'view_model/photo_view_model.dart';
+import 'view_model/theme_provider.dart';
 
 void main() async {
 
@@ -41,6 +42,9 @@ void main() async {
 
         ChangeNotifierProvider.value(
           value: languageProvider,
+        ),
+        ChangeNotifierProvider(
+          create: (_) => ThemeProvider()..initTheme(),
         ),
         ChangeNotifierProvider(
           create: (_) => InternetProvider(),
@@ -71,29 +75,62 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final languageProvider = context.watch<LanguageProvider>();
-
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
+
+      theme: ThemeData(
+        brightness: Brightness.light,
+        primarySwatch: Colors.blue,
+        scaffoldBackgroundColor: Colors.white,
+        textTheme: GoogleFonts.poppinsTextTheme(),
+      ),
+
+      darkTheme: ThemeData(
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: Colors.black,
+        textTheme: GoogleFonts.poppinsTextTheme(
+          ThemeData.dark().textTheme,
+        ),
+      ),
+      themeMode: context.watch<ThemeProvider>().themeMode,
 
       locale: languageProvider.locale,
       supportedLocales: const [
         Locale('en'),
         Locale('ar'),
       ],
-      localizationsDelegates:  [
+      localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
 
-      theme: ThemeData(
-        brightness: Brightness.light,
-        textTheme: GoogleFonts.poppinsTextTheme(),
-      ),
-
       home: SplashView(),
     );
+    // return MaterialApp(
+    //   debugShowCheckedModeBanner: false,
+    //   title: 'Flutter Demo',
+    //
+    //   locale: languageProvider.locale,
+    //   supportedLocales: const [
+    //     Locale('en'),
+    //     Locale('ar'),
+    //   ],
+    //   localizationsDelegates:  [
+    //     AppLocalizations.delegate,
+    //     GlobalMaterialLocalizations.delegate,
+    //     GlobalWidgetsLocalizations.delegate,
+    //     GlobalCupertinoLocalizations.delegate,
+    //   ],
+    //
+    //   theme: ThemeData(
+    //     brightness: Brightness.light,
+    //     textTheme: GoogleFonts.poppinsTextTheme(),
+    //   ),
+    //
+    //   home: SplashView(),
+    // );
   }
 }

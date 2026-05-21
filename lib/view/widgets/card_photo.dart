@@ -29,6 +29,7 @@ class CardPhoto extends StatelessWidget {
     final isSmallPhone = screenWidth < 350;
     final imageHeight = isSmallPhone ? 150 : 180;
     final fontScale = screenWidth < 380 ? 0.9 : 1.0;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return GestureDetector(
       onTap: () {
@@ -41,7 +42,8 @@ class CardPhoto extends StatelessWidget {
         );
       },
       child: Card(
-        color: Colors.white60,
+        color: isDark ? Colors.grey[860] : Colors.white60,
+        // color: Colors.white60,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
         ),

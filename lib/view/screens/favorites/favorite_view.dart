@@ -6,7 +6,6 @@ import 'favorite_body.dart';
 
 class FavoriteView extends StatefulWidget {
   const FavoriteView({super.key});
-
   @override
   State<FavoriteView> createState() => _FavoriteViewState();
 }
@@ -16,12 +15,14 @@ class _FavoriteViewState extends State<FavoriteView> {
   @override
   Widget build(BuildContext context) {
     final box = Hive.box<PhotoModel>('favorites');
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      //backgroundColor: Colors.white,
+      backgroundColor: isDark ? Colors.black : Colors.white,
 
       appBar: AppBar(
-        backgroundColor: Colors.blueAccent,
+        backgroundColor: isDark ? Colors.blue[900] : Colors.blueAccent,
        // title: const Text('Favorite Photos'),
         title: Text( AppLocalizations.of(context)!.favScreen, ),
       ),

@@ -3,10 +3,9 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:web_app_photo/view/screens/home/home_body.dart';
 import '../../../core/internet_dialog.dart';
-import '../../../l10n/app_localizations.dart';
 import '../../../view_model/internet_provider.dart';
-import '../../../view_model/language_provider.dart';
 import '../../../view_model/photo_view_model.dart';
+import '../../widgets/custom_appBar.dart';
 import '../../widgets/custom_search.dart';
 import '../../../model/photo_model.dart';
 
@@ -30,37 +29,13 @@ class _HomeViewState extends State<HomeView> {
 
     final provider = context.read<PhotoViewModel>();
     final box = Hive.box<PhotoModel>('favorites');
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: isDark ? Colors.black : Colors.white,
+      //  backgroundColor: Colors.white,
+      appBar: CustomAppBar(),
 
-      appBar: AppBar(
-        backgroundColor: Colors.blueAccent,
-       // title: const Text('Home Photos'),
-        title: Text( AppLocalizations.of(context)!.homeScreen, ),
-        actions: [
-          PopupMenuButton<String>(
-            icon: const Icon(Icons.language , color: Colors.white, size: 22,),
-            onSelected: (value) {
-              if (value == 'ar') {
-                context.read<LanguageProvider>().setLocale(const Locale('ar'));
-              } else {
-                context.read<LanguageProvider>().setLocale(const Locale('en'));
-              }
-            },
-            itemBuilder: (context) => const [
-              PopupMenuItem(
-                value: 'en',
-                child: Text('English'),
-              ),
-              PopupMenuItem(
-                value: 'ar',
-                child: Text('العربية'),
-              ),
-            ],
-          ),
-        ],
-      ),
       body: Column(
         children: [
           CustomButtonSearch(

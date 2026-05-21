@@ -28,6 +28,7 @@ class _ProfileBodyState extends State<ProfileBody> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     final user = controller.user;
     if (user == null) {
@@ -52,7 +53,8 @@ class _ProfileBodyState extends State<ProfileBody> {
           padding: const EdgeInsets.all(16),
           child: Center(
             child: Card(
-              color: Colors.blueAccent,
+              color: isDark ? Colors.blue[900] : Colors.blueAccent,
+              // color: Colors.blueAccent,
               elevation: 8,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),

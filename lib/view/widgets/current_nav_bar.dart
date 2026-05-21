@@ -20,7 +20,6 @@ class _CurrentNavBarState extends State<CurrentNavBar> {
   int currentTabIndex=0;
 
   @override
-
   void initState() {
     Home = HomeView();
     favorite= FavoriteView();
@@ -32,11 +31,16 @@ class _CurrentNavBarState extends State<CurrentNavBar> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
       bottomNavigationBar: CurvedNavigationBar(
         height: 75,
-        backgroundColor: Colors.white,
-        color: Colors.blueAccent,
+        backgroundColor: isDark ? Colors.black : Colors.white,
+        color: isDark ? Colors.blue[900]! : Colors.blueAccent,
+
+        // backgroundColor: Colors.white,
+       // color: Colors.blueAccent,
         animationDuration: Duration(milliseconds: 500),
         onTap: (int index){
           setState(() {

@@ -8,13 +8,11 @@ import '../../view_model/counter_view_model.dart';
 import 'full_image.dart';
 
 class FavoriteCardPhoto extends StatelessWidget {
-
   const FavoriteCardPhoto({
     super.key,
     required this.photos,
     required this.favorites,
   });
-
   final PhotoModel photos;
   final List<PhotoModel> favorites;
 
@@ -25,10 +23,12 @@ class FavoriteCardPhoto extends StatelessWidget {
     final isFavSelected = favorites.any( (p) => p.id == photos.id,);
     final lang = context.watch<LanguageProvider>().locale.languageCode;
     final id = photos.id.toString();
+
     final screenWidth = MediaQuery.of(context).size.width;
     final fontScale = screenWidth < 380 ? 0.9 : 1.0;
     final isSmallPhone = screenWidth < 350;
     final imageHeight = isSmallPhone ? 150 : 180;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
      return GestureDetector(
        onTap: () {
@@ -41,7 +41,8 @@ class FavoriteCardPhoto extends StatelessWidget {
          );
        },
        child: Card(
-         color: Colors.white12,
+         color: isDark ? Colors.grey[860] : Colors.white60,
+         // color: Colors.white12,
          shape: RoundedRectangleBorder(
            borderRadius: BorderRadius.circular(16),
          ),
