@@ -109,28 +109,6 @@ class MyApp extends StatelessWidget {
 
       home: SplashView(),
     );
-    // return MaterialApp(
-    //   debugShowCheckedModeBanner: false,
-    //   title: 'Flutter Demo',
-    //
-    //   locale: languageProvider.locale,
-    //   supportedLocales: const [
-    //     Locale('en'),
-    //     Locale('ar'),
-    //   ],
-    //   localizationsDelegates:  [
-    //     AppLocalizations.delegate,
-    //     GlobalMaterialLocalizations.delegate,
-    //     GlobalWidgetsLocalizations.delegate,
-    //     GlobalCupertinoLocalizations.delegate,
-    //   ],
-    //
-    //   theme: ThemeData(
-    //     brightness: Brightness.light,
-    //     textTheme: GoogleFonts.poppinsTextTheme(),
-    //   ),
-    //
-    //   home: SplashView(),
-    // );
+
   }
 }
